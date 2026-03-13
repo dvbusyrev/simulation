@@ -2,13 +2,18 @@ package com.busyrev.simulation.map;
 import com.busyrev.simulation.entity.*;
 
 import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 public class SimMapImpl implements SimMap {
-    private LinkedHashMap<Position, Entity> entities;
+    private Map<Position, Entity> entities;
+    private List<Entity> entityList;
     private int width;
     private int height;
 
     public SimMapImpl(int width, int height) {
+        entityList = new ArrayList<>();
         entities = new LinkedHashMap<>();
         this.width = width;
         this.height = height;
@@ -35,6 +40,11 @@ public class SimMapImpl implements SimMap {
     }
 
     @Override
+    public void addEntity(Entity entity) {
+        entityList.add(entity);
+    }
+
+    @Override
     public int getWidth() {
         return width;
     }
@@ -45,7 +55,7 @@ public class SimMapImpl implements SimMap {
     }
 
     @Override
-    public LinkedHashMap<Position, Entity> getEntities() {
+    public Map<Position, Entity> getEntities() {
         return entities;
     }
 }

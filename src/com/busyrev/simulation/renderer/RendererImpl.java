@@ -47,27 +47,26 @@ public class RendererImpl implements Renderer {
             }
         }
     }
-    
-    
+
     @Override
     public void displayMap() {
         System.out.println();
         StringBuilder line = new StringBuilder();
-        
+        Ansi.ansi().fgRgb(55, 55, 55);
         for (int i = 0; i < height * 2 + 1; i++) {
             for (int j = 0; j < width + 1; j++) {
                 if (i % 2 == 0) {
                     if (j < width) {
-                        line.append("+---");
+                        line.append(Ansi.ansi().fgRgb(55, 55, 55).a("+---").reset().toString());
                     } else {
-                        line.append('+');
+                        line.append(Ansi.ansi().fgRgb(55, 55, 55).a('+').reset().toString());
                     }
                 } else {
                     if (j < width) {
                         Entity entity = entities.get(new Position(j, i / 2));
                         line.append(getEntitySymbol(entity));
                     } else {
-                        line.append('|');
+                        line.append(Ansi.ansi().fgRgb(55, 55, 55).a('|').reset().toString());
                     }
                 }
             }
@@ -81,13 +80,13 @@ public class RendererImpl implements Renderer {
             if (entity instanceof Tree
                     || entity instanceof Grass
                     || entity instanceof Rock) {
-                return "| " + defaultEntitySymbols.getOrDefault(entity.getClass(), "?") + " ";
+                return Ansi.ansi().fgRgb(55, 55, 55).a("| ").reset() + defaultEntitySymbols.getOrDefault(entity.getClass(), "?") + " ";
             }
             if (entity instanceof Predator || entity instanceof Herbivore) {
-                return "| " + uniqueEntitySymbols.get(entity) + " ";
+                return Ansi.ansi().fgRgb(55, 55, 55).a("| ").reset() + uniqueEntitySymbols.get(entity) + " ";
             }
         } else {
-            return "|   ";
+            return Ansi.ansi().fgRgb(55, 55, 55).a("|   ").reset().toString();
         }
         return null;
     }

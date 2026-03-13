@@ -10,6 +10,6 @@ import static org.fusesource.jansi.Ansi.Color.*;
 
 public class Main {
     public static void main(String[] args) throws UnsupportedEncodingException {
-        Simulation simulation = new SimulationImpl(4, 4);
+        Simulation simulation = new SimulationImpl(14, 14);
     }
 }
