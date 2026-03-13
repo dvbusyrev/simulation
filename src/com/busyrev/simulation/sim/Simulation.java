@@ -1,7 +1,7 @@
-package com.busyrev.simulation.simulation;
+package com.busyrev.simulation.sim;
 
 public interface Simulation {
-    void init();
+    void init(int height, int weight);
     void nextTurn();
     void start();
     void pause();

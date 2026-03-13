@@ -1,4 +1,4 @@
 package com.busyrev.simulation.entity;
 
-public class Tree {
+public class Tree implements Entity {
 }
