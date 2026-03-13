@@ -2,19 +2,19 @@ package com.busyrev.simulation.renderer;
 import com.busyrev.simulation.map.*;
 import com.busyrev.simulation.entity.*;
 import org.fusesource.jansi.Ansi;
-import java.util.LinkedHashMap;
+
 import java.util.Map;
 import java.util.HashMap;
 
 public class RendererImpl implements Renderer {
     private Map<Class<? extends Entity>, String> defaultEntitySymbols;
     private Map<Entity, String> uniqueEntitySymbols;
-    private LinkedHashMap<Position, Entity> entities;
+    private Map<Position, Entity> entities;
     private int width;
     private int height;
     
     public RendererImpl(SimMap map) {
-        entities = map.getEntities();
+        entities = map.getEntityMap();
         width = map.getWidth();
         height = map.getHeight();
         defaultEntitySymbolsInit();
