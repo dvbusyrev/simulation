@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800" prefWidth="800" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- Центральная часть: три блока -->
+    <center>
+        <VBox alignment="CENTER" spacing="50">
+            <padding>
+                <Insets left="100" right="100" />
+            </padding>
+            <Label alignment="CENTER" maxWidth="Infinity" text="SIMULATION">
+                <font>
+                    <Font name="Consolas" size="57.0" />
+                </font>
+                <padding>
+                    <Insets top="30" />
+                </padding>
+            </Label>
+
+            <!-- Блок 1: PARAMETERS OF FIELD -->
+            <VBox alignment="CENTER" spacing="15">
+                <Label contentDisplay="CENTER" text="PARAMETERS OF FIELD">
+                    <font>
+                        <Font name="Consolas" size="18.0" />
+                    </font>
+                </Label>
+
+                <!-- Горизонтальный контейнер для двух полей с подписями -->
+                <HBox alignment="CENTER" spacing="20">
+                    <!-- Поле для X (ширина) с подписью сверху -->
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="WIDTH">
+                            <font>
+                                <Font name="Consolas" size="12.0" />
+                            </font>
+                        </Label>
+                        <TextField alignment="CENTER" prefHeight="25.0" prefWidth="28.0" promptText="15" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5">
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label text="" />
+                        </VBox>
+                        <Label text="X" />
+                    </VBox>
+                    <!-- Поле для HEIGHT (высота) с подписью сверху -->
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="HEIGHT">
+                            <font>
+                                <Font name="Consolas" size="12.0" />
+                            </font>
+                        </Label>
+                        <TextField alignment="CENTER" prefHeight="25.0" prefWidth="0.0" promptText="15" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Блок 2: PROCENT OF ENTITIES -->
+            <VBox alignment="CENTER" spacing="15">
+                <Label text="PERCENT OF ENTITIES">
+                    <font>
+                        <Font name="Consolas" size="18.0" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER" spacing="5">
+                    <TextField alignment="CENTER" prefHeight="25.0" prefWidth="48.0" promptText="15" />
+                    <Label text="\%" />
+                </HBox>
+            </VBox>
+
+            <!-- Блок 3: кнопка START -->
+            <Button prefHeight="35.0" prefWidth="332.0" text="START">
+                <font>
+                    <Font name="Consolas" size="32.0" />
+                </font>
+            </Button>
+        </VBox>
+    </center>
+</BorderPane>

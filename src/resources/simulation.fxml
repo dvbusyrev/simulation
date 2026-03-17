@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.image.ImageView?>
+<BorderPane prefHeight="800" prefWidth="800" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.busyrev.simulation.renderer.SimulationController">
+
+    <!-- Верхний блок: заголовок SIMULATION -->
+    <top>
+        <Label alignment="CENTER" maxWidth="Infinity" text="SIMULATION">
+            <font>
+                <Font name="Consolas" size="57.0" />
+            </font>
+            <padding>
+                <Insets top="30" />
+            </padding>
+        </Label>
+    </top>
+
+    <!-- Центральная часть: поле симуляции (слева) и панель управления (справа) -->
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets bottom="20" left="50" right="50" top="20" />
+            </padding>
+
+            <!-- Сетка поля (GridPane) – пока пустая, 10x10, можно настроить позже -->
+            <GridPane fx:id="fieldGrid" hgap="1" prefHeight="561.0" prefWidth="665.0" style="-fx-background-color: lightgray;" vgap="1">
+                <!-- Пример: 10 строк и 10 столбцов, каждая клетка 40x40 -->
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10" />
+                </padding>
+                <!-- В реальном проекте клетки будут заполняться из кода, здесь просто каркас -->
+            </GridPane>
+
+            <!-- Вертикальные кнопки управления -->
+            <VBox spacing="15">
+                <Button fx:id="startButton" prefHeight="40" prefWidth="120" text="START"/>
+                <Button fx:id="pauseButton" prefHeight="40" prefWidth="120" text="PAUSE"/>
+                <Button fx:id="nextButton" prefHeight="40" prefWidth="120" text="NEXT"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- Нижняя часть: панель выбора сущностей (горизонтальные блоки) -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="30">
+            <padding>
+                <Insets bottom="30" left="50" right="50" top="20" />
+            </padding>
+
+            <!-- Блок Grass -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="GRASS">
+                    <font>
+                        <Font name="Consolas" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="grassButton" prefHeight="30" prefWidth="100" text="Grass"/>
+            </VBox>
+            <!-- Блок Rock -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="ROCK">
+                    <font>
+                        <Font name="Consolas" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="rockButton" prefHeight="30" prefWidth="100" text="Rock"/>
+            </VBox>
+
+            <!-- Блок Tree -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="TREE">
+                    <font>
+                        <Font name="Consolas" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="treeButton" prefHeight="30" prefWidth="100" text="Tree"/>
+            </VBox>
+
+            <!-- Блок Wolf -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="WOLF">
+                    <font>
+                        <Font name="Consolas" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="wolfButton" prefHeight="30" prefWidth="100" text="Wolf"/>
+            </VBox>
+
+            <!-- Блок Cow -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="COW">
+                    <font>
+                        <Font name="Consolas" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="sheepButton" prefHeight="30" prefWidth="100" text="Cow"/>
+            </VBox>
+        </HBox>
+    </bottom>
+</BorderPane>
